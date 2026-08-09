@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/minigame_3.gd" id="1_m3script"]
+[ext_resource type="PackedScene" path="res://scenes/themed_timer.tscn" id="2_timer"]
+[ext_resource type="Texture2D" path="res://assets/player_hero.svg" id="3_playertex"]
+[ext_resource type="Texture2D" path="res://assets/ufo_garlic.svg" id="4_ufotex"]
+
+[node name="Minigame3" type="Node2D"]
+script = ExtResource("1_m3script")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.06, 0.08, 0.16, 1)
+
+[node name="InstructionLabel" type="RichTextLabel" parent="."]
+offset_top = 16.0
+offset_right = 1152.0
+offset_bottom = 66.0
+bbcode_enabled = true
+text = "[center][b][color=#00e5ff][font_size=32]SHOOT ALL 4 SPACE GARLIC UFOs! [LEFT/RIGHT + SPACE][/font_size][/color][/b][/center]"
+
+[node name="CountLabel" type="RichTextLabel" parent="."]
+offset_top = 66.0
+offset_right = 1152.0
+offset_bottom = 106.0
+bbcode_enabled = true
+text = "[center][b][color=#ffd700][font_size=28]UFOs DESTROYED: 0 / 4[/font_size][/color][/b][/center]"
+
+[node name="ThemedTimer" parent="." instance=ExtResource("2_timer")]
+position = Vector2(576, 124)
+
+[node name="PlayerCannon" type="Node2D" parent="."]
+position = Vector2(576, 580)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerCannon"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_playertex")
+
+[node name="LasersContainer" type="Node2D" parent="."]
+
+[node name="UFOsContainer" type="Node2D" parent="."]
+
+[node name="UFO1" type="Sprite2D" parent="UFOsContainer"]
+position = Vector2(200, 200)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ufotex")
+metadata/speed_x = 220.0
+
+[node name="UFO2" type="Sprite2D" parent="UFOsContainer"]
+position = Vector2(500, 260)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ufotex")
+metadata/speed_x = -260.0
+
+[node name="UFO3" type="Sprite2D" parent="UFOsContainer"]
+position = Vector2(800, 220)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ufotex")
+metadata/speed_x = 280.0
+
+[node name="UFO4" type="Sprite2D" parent="UFOsContainer"]
+position = Vector2(950, 300)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ufotex")
+metadata/speed_x = -320.0
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]

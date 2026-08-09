@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/done_screen.gd" id="1_donescript"]
+[ext_resource type="Texture2D" path="res://assets/garlic_icon.svg" id="2_garlicicon"]
+
+[node name="DoneScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_donescript")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.12, 0.04, 1)
+
+[node name="GarlicTrophy" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -200.0
+offset_right = 100.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VictoryTitle" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 180.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[center][b][color=#ffd700][font_size=52]🏆 VICTORY! 🏆[/font_size][/color]\n[color=#76ff03][font_size=32]GARLIC MANIA MASTER![/font_size][/color][/b][/center]"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -220.0
+offset_right = 250.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="StatsLabel" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+bbcode_enabled = true
+text = "[center][b][color=#ffffff][font_size=24]MINIGAMES COMPLETED: 4 / 4\nGARLIC LIVES REMAINING: 5 / 5[/font_size][/color][/b][/center]"
+
+[node name="PlayAgainButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "🔄 PLAY AGAIN"
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]

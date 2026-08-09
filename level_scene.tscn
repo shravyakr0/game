@@ -1,0 +1,109 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_scene.gd" id="1_lvlscript"]
+[ext_resource type="Texture2D" path="res://assets/garlic_icon.svg" id="2_garlicicon"]
+
+[node name="LevelScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lvlscript")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.12, 0.28, 1)
+
+[node name="HeaderLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 90.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[center][b][color=#ffb74d][font_size=32]GET READY FOR THE NEXT MINIGAME![/font_size][/color][/b][/center]"
+
+[node name="LevelLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 110.0
+offset_bottom = 180.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[center][b][color=#ffffff][font_size=48]STAGE 1 / 4[/font_size][/color][/b][/center]"
+
+[node name="GarlicContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -60.0
+offset_right = 250.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Garlic1" type="TextureRect" parent="GarlicContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Garlic2" type="TextureRect" parent="GarlicContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Garlic3" type="TextureRect" parent="GarlicContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Garlic4" type="TextureRect" parent="GarlicContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Garlic5" type="TextureRect" parent="GarlicContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -140.0
+offset_right = 250.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+bbcode_enabled = true
+text = "[center][b][color=#ffd700][font_size=36]NEXT GAME IN: 5.0s[/font_size][/color][/b][/center]"

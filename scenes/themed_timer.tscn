@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/themed_timer.gd" id="1_timerscript"]
+
+[node name="ThemedTimer" type="Node2D"]
+script = ExtResource("1_timerscript")
+
+[node name="TimeLabel" type="RichTextLabel" parent="."]
+offset_left = -150.0
+offset_top = -25.0
+offset_right = 150.0
+offset_bottom = 25.0
+bbcode_enabled = true
+text = "[center][b][color=#76ff03][font_size=32]TIME: 0.0s[/font_size][/color][/b][/center]"

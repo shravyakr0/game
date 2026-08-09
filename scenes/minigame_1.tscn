@@ -1,0 +1,103 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/minigame_1.gd" id="1_m1script"]
+[ext_resource type="PackedScene" path="res://scenes/themed_timer.tscn" id="2_timer"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/garlic_pickup.tscn" id="4_garlic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1152, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(220, 24)
+
+[node name="Minigame1" type="Node2D"]
+script = ExtResource("1_m1script")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1, 0.12, 0.22, 1)
+
+[node name="InstructionLabel" type="RichTextLabel" parent="."]
+offset_top = 20.0
+offset_right = 1152.0
+offset_bottom = 70.0
+bbcode_enabled = true
+text = "[center][b][color=#00e676][font_size=36]COLLECT 3 GARLIC![/font_size][/color][/b][/center]"
+
+[node name="ScoreLabel" type="RichTextLabel" parent="."]
+offset_top = 70.0
+offset_right = 1152.0
+offset_bottom = 110.0
+bbcode_enabled = true
+text = "[center][b][color=#ffd700][font_size=28]GARLIC: 0 / 3[/font_size][/color][/b][/center]"
+
+[node name="ThemedTimer" parent="." instance=ExtResource("2_timer")]
+position = Vector2(576, 130)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(576, 614)
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+offset_left = -576.0
+offset_top = -34.0
+offset_right = 576.0
+offset_bottom = 34.0
+color = Color(0.18, 0.24, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(280, 460)
+
+[node name="ColorRect" type="ColorRect" parent="Platform1"]
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = 12.0
+color = Color(0.25, 0.35, 0.6, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(576, 340)
+
+[node name="ColorRect" type="ColorRect" parent="Platform2"]
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = 12.0
+color = Color(0.25, 0.35, 0.6, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(872, 230)
+
+[node name="ColorRect" type="ColorRect" parent="Platform3"]
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = 12.0
+color = Color(0.25, 0.35, 0.6, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="GarlicPickup1" parent="." instance=ExtResource("4_garlic")]
+position = Vector2(280, 400)
+
+[node name="GarlicPickup2" parent="." instance=ExtResource("4_garlic")]
+position = Vector2(576, 280)
+
+[node name="GarlicPickup3" parent="." instance=ExtResource("4_garlic")]
+position = Vector2(872, 170)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(100, 520)
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]

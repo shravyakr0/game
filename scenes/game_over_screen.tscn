@@ -1,0 +1,79 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_over_screen.gd" id="1_overscript"]
+[ext_resource type="Texture2D" path="res://assets/garlic_icon.svg" id="2_garlicicon"]
+
+[node name="GameOverScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_overscript")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.05, 0.05, 1)
+
+[node name="GarlicIcon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -180.0
+offset_right = 100.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+opacity = 0.3
+texture = ExtResource("2_garlicicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameOverTitle" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 190.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[center][b][color=#ff1744][font_size=52]💀 GAME OVER! 💀[/font_size][/color]\n[color=#e0e0e0][font_size=32]YOU RAN OUT OF GARLIC![/font_size][/color][/b][/center]"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -220.0
+offset_right = 250.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="StatsLabel" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+bbcode_enabled = true
+text = "[center][b][color=#cccccc][font_size=24]STAGE REACHED: STAGE 1 / 4\nFINAL LIVES: 0 / 5[/font_size][/color][/b][/center]"
+
+[node name="RetryButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "🔁 RETRY GAME"
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
