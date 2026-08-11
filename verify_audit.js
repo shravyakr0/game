@@ -1,14 +1,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const rootDir = 'c:/Users/rithw/OneDrive/Desktop/star';
+const rootDir = 'c:/Users/rithw/OneDrive/Desktop/star/game';
 
 function getAllFiles(dirPath, arrayOfFiles = []) {
   const files = fs.readdirSync(dirPath);
   files.forEach((file) => {
     const filePath = path.join(dirPath, file);
     if (fs.statSync(filePath).isDirectory()) {
-      if (file !== '.git') {
+      if (file !== '.git' && file !== '.godot' && file !== 'Exports') {
         arrayOfFiles = getAllFiles(filePath, arrayOfFiles);
       }
     } else {
@@ -34,7 +34,6 @@ gdFiles.forEach(gdFile => {
   const content = fs.readFileSync(path.join(rootDir, gdFile), 'utf8');
   const lines = content.split('\n');
   lines.forEach((line, lineIdx) => {
-    // Check basic bracket matching & unclosed strings
     const numQuotes = (line.match(/"/g) || []).length;
     if (numQuotes % 2 !== 0 && !line.includes('//') && !line.trim().startsWith('#')) {
       console.error(`SYNTAX WARNING [${gdFile}:${lineIdx + 1}]: Unmatched quote in line: ${line.trim()}`);
@@ -118,7 +117,7 @@ function parseFullTscn(tscnPath) {
       const parentMatch = trimmed.match(/parent="([^"]+)"/);
       currentNode = {
         name: nameMatch ? nameMatch[1] : '',
-        parent: parentMatch ? parentMatch[1] : null, // null means root
+        parent: parentMatch ? parentMatch[1] : null,
         script: null
       };
     } else if (trimmed.startsWith('script = ExtResource')) {
@@ -149,7 +148,6 @@ function parseFullTscn(tscnPath) {
     nodes.push(currentNode);
   }
 
-  // Calculate node paths relative to root and relative to script attachment points
   const rootNode = nodes[0];
   const nodeNamesList = nodes.map(n => n.name);
 
@@ -169,12 +167,10 @@ tscnFiles.forEach(tscnFile => {
       if (fs.existsSync(scriptFullPath)) {
         const scriptContent = fs.readFileSync(scriptFullPath, 'utf8');
         
-        // Find @onready var var_name: Type = $NodePath
         const onreadyRegex = /@onready\s+var\s+\w+.*=\s*\$"?([A-Za-z0-9_\/]+)"?/g;
         let match;
         while ((match = onreadyRegex.exec(scriptContent)) !== null) {
           const expectedPath = match[1];
-          // Determine path segments
           const segments = expectedPath.split('/');
           const targetNodeName = segments[segments.length - 1];
 
@@ -205,7 +201,6 @@ tscnFiles.forEach(tscnFile => {
       if (fs.existsSync(scriptFullPath)) {
         const scriptContent = fs.readFileSync(scriptFullPath, 'utf8');
         
-        // Find func _on_...() signal handler functions
         const handlerRegex = /func\s+(_on_[A-Za-z0-9_]+)\s*\(/g;
         let match;
         while ((match = handlerRegex.exec(scriptContent)) !== null) {
@@ -213,7 +208,7 @@ tscnFiles.forEach(tscnFile => {
           const isConnectedInTscn = connections.some(c => c.method === handlerName);
           const isConnectedInScript = scriptContent.includes(`.connect(${handlerName})`) || 
                                        scriptContent.includes(`.connect("${handlerName}")`) ||
-                                       scriptContent.includes(`_on_pressed`) || // Handled in generic button script
+                                       scriptContent.includes(`_on_pressed`) ||
                                        scriptContent.includes(`_on_start_pressed`) ||
                                        scriptContent.includes(`_on_settings_pressed`) ||
                                        scriptContent.includes(`_on_close_settings_pressed`) ||

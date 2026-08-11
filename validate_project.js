@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const root = 'c:/Users/rithw/OneDrive/Desktop/star';
+const root = 'c:/Users/rithw/OneDrive/Desktop/star/game';
 
 const requiredFiles = [
   'project.godot',
