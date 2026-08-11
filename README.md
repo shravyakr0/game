@@ -2,90 +2,90 @@
 
 Garlic Mania is a small collection of fast-paced minigames I made in Godot 4 for the Hack Club Stardance Challenge.
 
-The idea was to make something inspired by WarioWare, where each minigame gives you a short amount of time to figure out what to do and complete it.
+I wanted to make something inspired by WarioWare, where you're given a few seconds to figure out what the game wants you to do and then actually do it before time runs out.
 
 ## 🎮 How to Play
 
-You start with **5 garlic lives**. Each time you fail a minigame, you lose one garlic.
+You start with **5 garlic lives**. If you fail a minigame, you lose one garlic.
 
-The goal is to get through all of the minigames without losing all of your lives.
+Try to make it through all the minigames before running out of garlic.
 
 ### Controls
 
 * **Arrow keys** — move
 * **Space** — jump / flap
-* **Mouse** — click and interact with targets and buttons
+* **Mouse** — click targets and interact with buttons
 
 ## 🕹️ The Minigames
 
-There are four minigames in the current version:
+There are currently four minigames:
 
 ### 1. Garlic Platformer
 
-Move around the level and collect 3 garlic before the timer reaches zero.
+Move around the level and collect 3 garlic before the timer runs out.
 
 ### 2. Garlic Clicker
 
-Click all 4 garlic targets as quickly as possible.
+Find and click all 4 garlic targets as quickly as you can.
 
 ### 3. Space Garlic Invaders
 
-Control the cannon and shoot the UFOs before the timer runs out.
+Control the cannon and shoot down the UFOs before time runs out.
 
 ### 4. Flappy Garlic
 
-Keep the garlic in the air and get through the pipes to reach the finish.
+Keep the garlic in the air, avoid the pipes, and make it to the finish.
 
 ## 🛠️ How I Made It
 
-The game was made in **Godot 4** using **GDScript**.
+The game was made with **Godot 4** and **GDScript**.
 
-I also made the game's visual assets as SVGs and used WAV files for the sound effects.
+I created the visual assets as SVGs and used WAV files for the sound effects.
 
-The main folders in the project are:
+The project is roughly organized like this:
 
 ```text
-scenes/      game scenes
+scenes/      Game scenes
 scripts/     GDScript files
-assets/      images and sounds
-exports/     web build
+assets/      Images and sounds
+exports/     Web build
 ```
 
 ## ▶️ Running the Game
 
-You'll need Godot 4 installed.
+You'll need **Godot 4** to run the project locally.
 
-1. Clone this repository.
+1. Clone the repository.
 2. Open Godot.
-3. Import the `project.godot` file.
-4. Press **F5** to start the game.
+3. Import `project.godot`.
+4. Press **F5** to run the game.
 
-You can also open individual scenes and use **F6** to test them separately.
+You can also open individual scenes and press **F6** if you want to test a minigame on its own.
 
 ## 🌐 Web Version
 
-The project also has a Web export.
+There's also a Web export of the game.
 
-The export settings are stored in `export_presets.cfg`. To make a new web build in Godot, open:
+The export configuration is stored in `export_presets.cfg`. If you want to create another web build in Godot:
 
 **Project → Export → Web → Export Project**
 
-and export it to the `exports` folder.
+The exported files can be placed in the `exports` folder.
 
 ## 💭 What I Worked On
 
-Most of the project was about getting the individual minigames working and then making them fit together into one game.
+A big part of this project was figuring out how to make several completely different minigames work together as one game.
 
-I had to work with things like timers, player movement, clicking targets, collision with obstacles, shooting, lives, and switching between different scenes.
+I worked with timers, player movement, clicking targets, collisions, shooting, lives, scene changes, and the different game states needed to move from one minigame to the next.
 
-Making several completely different minigames was also a good way for me to practice different parts of Godot instead of building one large level.
+Making four different minigames also gave me a chance to experiment with different parts of Godot instead of building everything around one type of gameplay.
 
 ## 🤖 AI Tools
 
-I used AI tools during development for some scaffolding, scripting help, and asset generation. I still put the project together and tested the game in Godot myself.
+I used AI tools during development for some scaffolding, scripting help, and asset generation. I still put the project together in Godot and tested the game myself.
 
 ## 📝 Credits
 
-Made by **[Shravya]** for the Hack Club Stardance Challenge's **"Make a WarioWare Game"** mission.
+Made by **Shravya** for the Hack Club Stardance Challenge's **"Make a WarioWare Game"** mission.
 
-Hack Club Stardance: https://stardance.hackclub.com/missions/wario-ware
+[Hack Club Stardance](https://stardance.hackclub.com/missions/wario-ware)
